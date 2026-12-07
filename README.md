@@ -1,9 +1,19 @@
+[![ROADWork4D Dataset](assets/roadwork4d-banner.gif)](https://www.cs.cmu.edu/~dash2sim/)
+
+---
+
+<div align="center">
+
 # ROADWork4D Dataset
 
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Data License: ODC-By 1.0](https://img.shields.io/badge/Data-ODC--By%201.0-green.svg)](https://opendatacommons.org/licenses/by/1-0/)
 [![🤗 HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97%20HuggingFace-Dataset-yellow)](https://huggingface.co/datasets/anuragxel/roadwork4d-dataset)
 [![arXiv](https://img.shields.io/badge/arXiv-2606.07366-b31b1b.svg)](https://arxiv.org/abs/2606.07366)
+[![Project page](https://img.shields.io/badge/Project-Page-green)](https://www.cs.cmu.edu/~dash2sim/)
+![Visitors](https://visitor-badge.laobi.icu/badge?page_id=ROADWork4DDataset.visitors&left_color=green&right_color=red)
+
+</div>
 
 Dataset and Python tools for [**Dash2Sim: Driving Simulation from in-the-wild
 Dashcam Videos in Work Zones**](https://arxiv.org/abs/2606.07366).
