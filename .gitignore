@@ -1,0 +1,42 @@
+# Python and packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Local environments and caches
+.env
+.env.*
+.venv/
+venv/
+env/
+.cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Data packages and generated output (directories or symlinks)
+/core
+/depth
+/gps_groundplane
+/images
+/osm
+/sfm
+/tracking_2d
+/video
+/output
+/tmp
+*.log
+*.rrd
+
+# Local experimental work
+/experimental

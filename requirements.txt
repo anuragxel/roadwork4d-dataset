@@ -1,0 +1,41 @@
+# Python deps for the ROADWork4D release tree.
+#
+# Install with:   pip install -r requirements.txt
+# Or use environment.yml for a conda recipe with the same packages.
+#
+# Tiered by which package each dep is needed for. The `core/` reader
+# (manifests, frames, tracks, ego_trajectory, lanes, buildings) only
+# needs numpy + scipy; everything else is optional unless you're
+# loading depth, decoding images, or running a visualizer.
+#
+# System dependency (NOT installed by pip): ffmpeg
+#   - needed by scripts/extract_images.py and visualize_*.py
+#   - install via your package manager, e.g.:
+#       sudo apt install ffmpeg          # Debian / Ubuntu
+#       conda install -c conda-forge ffmpeg
+#       brew install ffmpeg              # macOS
+
+# ----- always required (used by reader.py + conventions.py) -----
+numpy>=1.23
+scipy>=1.10
+
+# ----- depth/ — h5py to read depth.h5 -----
+h5py>=3.8
+hdf5plugin>=4.0           # registers bitshuffle+zstd filter for depth.h5
+
+# ----- video/ + images — frame decode + undistort -----
+opencv-python>=4.6
+pillow>=9.0
+av>=11.0                  # pyav, brings its own libx264 (cv2 sometimes lacks it)
+
+# ----- map data (lanes, buildings) — geometry primitives -----
+shapely>=2.0
+
+# ----- visualizers (visualize_2d_tracks / 3d_objects / 4d_cloud) -----
+matplotlib>=3.6           # BEV renderer
+pycocotools>=2.0          # 2D RLE mask decode (tracking_2d/)
+rerun-sdk>=0.20           # 4D cloud rrd
+tqdm>=4.65                # progress bars in the BEV renderer
+
+# ----- osm/ — pickled OSMnx road graphs -----
+networkx>=3.0

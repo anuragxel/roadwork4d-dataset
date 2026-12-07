@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roadwork4d"
+version = "1.0.0"
+description = "ROADWork4D dataset reader and visualization tools"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Anurag Ghosh" }]
+requires-python = ">=3.10"
+# Core reader (manifests, frames, tracks, ego_trajectory, lanes, buildings).
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+# depth/ — depth.h5 access.
+depth = ["h5py>=3.8", "hdf5plugin>=4.0"]
+# video/ + images/ — frame decode + undistort. ffmpeg is a system dep.
+image = ["opencv-python>=4.6", "pillow>=9.0", "av>=11.0"]
+# map geometry helpers.
+maps = ["shapely>=2.0"]
+# osm/<snippet>.pkl road graphs (pickled OSMnx MultiDiGraph).
+osm = ["networkx>=3.0", "shapely>=2.0"]
+# visualizers (2d_tracks / 3d_objects / 4d_cloud / depth).
+viz = ["roadwork4d[depth,image,maps,osm]", "matplotlib>=3.6", "pycocotools>=2.0", "rerun-sdk>=0.20", "tqdm>=4.65"]
+all = ["roadwork4d[depth,image,maps,osm,viz]"]
+
+[project.urls]
+Homepage = "https://github.com/anuragxel/roadwork4d-dataset"
+Dataset = "https://huggingface.co/datasets/anuragxel/roadwork4d-dataset"
+
+[tool.setuptools]
+# Flat-layout release tree: the documented import surface (`from reader
+# import Snippet`, `import conventions`) plus shared rendering helpers and command-line utilities.
+py-modules = ["reader", "conventions"]
+packages = ["viz", "scripts"]

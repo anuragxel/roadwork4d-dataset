@@ -1,0 +1,46 @@
+# conda env for the ROADWork4D release tree. Create with:
+#     conda env create -f environment.yml
+#     conda activate roadwork4d
+#
+# Equivalent to requirements.txt; this recipe just routes a few packages
+# through conda-forge instead of pip (notably ffmpeg, which the release
+# scripts shell out to).
+
+name: roadwork4d
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.10
+  - pip
+
+  # System: ffmpeg shells out from scripts/extract_images.py and visualize_*.py
+  - ffmpeg
+
+  # Always needed (reader.py + conventions.py).
+  - numpy>=1.23
+  - scipy>=1.10
+
+  # depth/ — depth.h5 access.
+  - h5py>=3.8
+  - hdf5plugin>=4.0         # bitshuffle+zstd filter for depth.h5
+
+  # video/ + images — decode + undistort.
+  - opencv>=4.6
+  - pillow>=9.0
+  - av>=11.0                # pyav
+
+  # Lanes + buildings.
+  - shapely>=2.0
+
+  # OSM road graphs.
+  - networkx>=3.0
+
+  # Visualizers.
+  - matplotlib>=3.6
+  - pycocotools>=2.0
+  - tqdm>=4.65
+
+  # rerun-sdk isn't on conda-forge — fetch from pip.
+  - pip:
+    - rerun-sdk>=0.20
